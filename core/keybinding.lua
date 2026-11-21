@@ -123,6 +123,11 @@ function M.setup(opts)
 		description = "hwm launcher",
 	})
 
+	-- GitHub PR popup (quickshell github plugin)
+	hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd("qs ipc call github toggle"), {
+		description = "GitHub PRs",
+	})
+
 	-- Launch numbr with Super+Shift+N
 	hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("numbr"), { description = "Calculator" })
 

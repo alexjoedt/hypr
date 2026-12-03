@@ -128,6 +128,11 @@ function M.setup(opts)
 		description = "GitHub PRs",
 	})
 
+	-- GitHub PR window (same plugin, the view as its own toplevel)
+	hl.bind(mainMod .. " + CTRL + G", hl.dsp.exec_cmd("qs ipc call github window"), {
+		description = "GitHub PR window",
+	})
+
 	-- Launch numbr with Super+Shift+N
 	hl.bind(mainMod .. " + SHIFT + N", hl.dsp.exec_cmd("numbr"), { description = "Calculator" })
 

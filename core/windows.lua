@@ -119,6 +119,14 @@ function M.setup()
 		center = true,
 	})
 
+	-- quickshell github plugin: the PR view as its own window
+	hl.window_rule({
+		match = { class = "^(org\\.quickshell)$", title = "^(GitHub pull requests)$" },
+		float = true,
+		size = { 1100, 760 },
+		center = true,
+	})
+
 	-- satty fallback (used by the screenshot binds when omasnap is absent)
 	hl.window_rule({
 		match = { class = "^(com\\.gabm\\.satty)$" },

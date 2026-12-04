@@ -178,17 +178,16 @@ function M.setup(opts)
 		{ description = "Swap window down" }
 	)
 
-	-- Alt + Tab: hypr-alt-tab plugin (live preview strip). Config in core/plugins.lua.
-	hl.bind("ALT + Tab", function()
-		if hl.plugin and hl.plugin.alttab then
-			hl.plugin.alttab.next()
+	-- Alt + Tab: scrolloverview as a visual switcher (core/alttab); releasing Alt confirms.
+	-- submap_universal: the overview activates its own submap while open.
+	local altTab = require("core.alttab")
+	hl.bind("ALT + Tab", altTab.next, { submap_universal = true, description = "Alt+Tab: next window" })
+	hl.bind("ALT + SHIFT + Tab", altTab.prev, { submap_universal = true, description = "Alt+Tab: previous window" })
+	for _, mods in ipairs({ "ALT", "ALT + SHIFT" }) do
+		for _, key in ipairs({ "Alt_L", "Alt_R" }) do
+			hl.bind(mods .. " + " .. key, altTab.close, { release = true, transparent = true, submap_universal = true })
 		end
-	end, { description = "Alt+Tab: next (hypr-alt-tab)" })
-	hl.bind("ALT + SHIFT + Tab", function()
-		if hl.plugin and hl.plugin.alttab then
-			hl.plugin.alttab.prev()
-		end
-	end, { description = "Alt+Tab: prev (hypr-alt-tab)" })
+	end
 
 	-- Groups (tabbed windows)
 	hl.bind(mainMod .. " + G", hl.dsp.group.toggle(), { description = "Toggle window group" }) -- create / dissolve group

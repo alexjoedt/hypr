@@ -5,21 +5,17 @@ function M.setup()
         return hl.plugin ~= nil and hl.plugin[name] ~= nil
     end
 
+    local overview = {
+        gesture_distance = 200,
+        scale = 0.5,
+        workspace_gap = 50,
+        layout = "vertical",
+    }
+    require("core.alttab").setup({ layout = overview.layout, scale = overview.scale })
+
     local opts = {}
     if loaded("scrolloverview") then
-        opts.scrolloverview = {
-            gesture_distance = 200,
-            scale = 0.5,
-            workspace_gap = 50,
-            layout = "vertical",
-        }
-    end
-    if loaded("alttab") then
-        opts.alttab = {
-            release_key = "Alt_L",
-            include_special = 0,
-            animations = 1,
-        }
+        opts.scrolloverview = overview
     end
     if next(opts) then
         hl.config({ plugin = opts })
